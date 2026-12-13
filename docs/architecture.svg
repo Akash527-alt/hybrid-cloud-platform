@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="640" fill="#ffffff"/>
+  <text x="550" y="28" font-size="20" font-weight="700" text-anchor="middle" fill="#0f172a">Hybrid Cloud Deployment Platform: architecture</text>
+
+  <!-- top row -->
+  <rect x="30" y="55" width="140" height="64" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="100" y="82" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">User</text>
+  <text x="100" y="102" font-size="12" text-anchor="middle" fill="#334155">web browser</text>
+
+  <rect x="225" y="55" width="170" height="64" rx="10" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="310" y="82" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">React UI</text>
+  <text x="310" y="102" font-size="12" text-anchor="middle" fill="#334155">forms and tables  :5173</text>
+
+  <rect x="450" y="55" width="190" height="64" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="545" y="82" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Spring Boot API</text>
+  <text x="545" y="102" font-size="12" text-anchor="middle" fill="#334155">REST :8082, validation</text>
+
+  <rect x="695" y="55" width="170" height="64" rx="10" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="780" y="82" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">Jenkins</text>
+  <text x="780" y="102" font-size="12" text-anchor="middle" fill="#334155">CI/CD server :8080</text>
+
+  <rect x="915" y="55" width="160" height="64" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="995" y="78" font-size="14" font-weight="600" text-anchor="middle" fill="#0f172a">GitHub repos</text>
+  <text x="995" y="96" font-size="12" text-anchor="middle" fill="#334155">user app repo +</text>
+  <text x="995" y="111" font-size="12" text-anchor="middle" fill="#334155">pipeline repo</text>
+
+  <line x1="170" y1="87" x2="223" y2="87" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="395" y1="87" x2="448" y2="87" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="640" y1="87" x2="693" y2="87" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="865" y1="87" x2="913" y2="87" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="535" y="48" font-size="11" fill="#475569" text-anchor="middle"></text>
+  <text x="667" y="76" font-size="11" fill="#475569" text-anchor="middle">API token</text>
+  <text x="889" y="76" font-size="11" fill="#475569" text-anchor="middle">clone</text>
+
+  <!-- database -->
+  <rect x="450" y="160" width="190" height="52" rx="10" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="545" y="182" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">H2 database</text>
+  <text x="545" y="199" font-size="11" text-anchor="middle" fill="#334155">deployments, firewall rules</text>
+  <line x1="545" y1="119" x2="545" y2="158" stroke="#475569" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+  <!-- pipeline bar -->
+  <rect x="150" y="250" width="800" height="92" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="550" y="274" font-size="14" font-weight="700" text-anchor="middle" fill="#0f172a">Jenkins pipeline (Jenkinsfile from the pipeline repo)</text>
+  <text x="550" y="296" font-size="12" text-anchor="middle" fill="#334155">Validate  >  Checkout  >  Prepare Dockerfile  >  Build image</text>
+  <text x="550" y="314" font-size="12" text-anchor="middle" fill="#334155">Private path: Deploy  >  Health check  >  Firewall</text>
+  <text x="550" y="332" font-size="12" text-anchor="middle" fill="#334155">Public path: Terraform (validate, then apply for AWS)</text>
+  <line x1="780" y1="119" x2="780" y2="248" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- private group -->
+  <rect x="40" y="380" width="480" height="235" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="280" y="405" font-size="15" font-weight="700" text-anchor="middle" fill="#14532d">PRIVATE: your own machine</text>
+  <rect x="62" y="420" width="436" height="56" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text x="280" y="443" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">Docker container with the user's app</text>
+  <text x="280" y="461" font-size="11" text-anchor="middle" fill="#334155">auto-generated Dockerfile for Spring, Node, React; host port to app port</text>
+  <rect x="62" y="488" width="436" height="46" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text x="280" y="508" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">Firewall: iptables rules edited in the UI</text>
+  <text x="280" y="524" font-size="11" text-anchor="middle" fill="#334155">default deny, one allow rule per row</text>
+  <rect x="62" y="546" width="436" height="50" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="280" y="567" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">Hypervisor option: Vagrant (VirtualBox, Hyper-V, KVM, VMware)</text>
+  <text x="280" y="584" font-size="11" text-anchor="middle" fill="#334155">designed, not run in the demo</text>
+
+  <!-- public group -->
+  <rect x="580" y="380" width="480" height="235" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="820" y="405" font-size="15" font-weight="700" text-anchor="middle" fill="#1e3a8a">PUBLIC: Terraform modules</text>
+  <rect x="602" y="420" width="436" height="64" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="820" y="443" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">AWS: EC2 + security group, Lambda + public URL</text>
+  <text x="820" y="461" font-size="11" text-anchor="middle" fill="#334155">applied against LocalStack (AWS emulator on this machine)</text>
+  <text x="820" y="476" font-size="11" text-anchor="middle" fill="#334155">firewall rules from the UI become security group rules</text>
+  <rect x="602" y="494" width="436" height="42" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="820" y="512" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">Azure: VM + network security group</text>
+  <text x="820" y="528" font-size="11" text-anchor="middle" fill="#334155">validated by Terraform, not applied</text>
+  <rect x="602" y="546" width="436" height="50" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="820" y="567" font-size="13" font-weight="600" text-anchor="middle" fill="#0f172a">GCP (written, untested) and Oracle (design stub)</text>
+  <text x="820" y="584" font-size="11" text-anchor="middle" fill="#334155">extra modules in the same plug-in layout</text>
+
+  <line x1="330" y1="342" x2="330" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="770" y1="342" x2="770" y2="378" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,36 @@
+# Java / Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+HELP.md
+
+# Local database (H2) and secrets
+data/
+*.mv.db
+*.trace.db
+.env
+.env.*
+application-local.properties
+
+# Node / React
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# IDEs and operating system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Sibling repositories that live in the same working folder
+pipeline/
+sample-app/
+
+# Terraform artifacts, in case a module is ever run from here
+.terraform/
+*.tfstate
+*.tfstate.*
