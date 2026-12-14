@@ -34,3 +34,6 @@ sample-app/
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Vagrant local state and private SSH keys
+private-vm/.vagrant/
